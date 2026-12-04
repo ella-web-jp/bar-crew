@@ -1,0 +1,27 @@
+# 依存関係・ビルド成果物
+node_modules/
+dist/
+.cache/
+
+# Netlify / デプロイ関連のローカル設定
+.netlify/
+
+# 環境変数・機密情報
+.env
+.env.*
+*.pem
+*.key
+
+# ログ
+*.log
+npm-debug.log*
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# 元の撮影データ（容量が大きく、公開しないもの）
+originals/

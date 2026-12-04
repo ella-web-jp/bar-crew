@@ -1,0 +1,13 @@
+{
+  "name": "bar-crew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BAR CREW 公式ホームページ（大阪・東心斎橋 玉屋町 GALAXYII 5F）",
+  "scripts": {
+    "dev": "npx --yes serve@14.2.4 . -l 5173",
+    "start": "npm run dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
