@@ -2,7 +2,7 @@
   /* ===== 設定（後から差し替え） ===== */
   const CONFIG = {
     lineUrl: "",        // 公式LINEのURL 例: "https://lin.ee/xxxxxxx"
-    mapQuery: "大阪府大阪市中央区東心斎橋2丁目4-21 玉屋町GALAXYII",
+    mapQuery: "大阪府大阪市中央区東心斎橋2丁目4-21", // 地図・経路の目的地（BAR CREW：玉屋町GALAXYII 5F）
     showMap: !/claude\.ai|claudeusercontent/.test(location.href) // プレビュー外では地図を埋め込む
   };
 
@@ -22,10 +22,21 @@
   d.getElementById("route").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
   d.getElementById("gmap").href = "https://www.google.com/maps/search/?api=1&query=" + q;
   if (CONFIG.showMap) {
-    const f = d.createElement("iframe");
-    f.src = "https://www.google.com/maps?q=" + q + "&z=17&output=embed";
-    f.title = "BAR CREW の地図"; f.loading = "lazy";
-    const m = d.getElementById("map"); m.textContent = ""; m.appendChild(f);
+    // 遅延読み込み：ACCESS に近づいてから iframe を作る（ページ表示を重くしない）
+    const m = d.getElementById("map");
+    const load = () => {
+      const f = d.createElement("iframe");
+      f.src = "https://www.google.com/maps?q=" + q + "&hl=ja&z=17&output=embed";
+      f.title = "BAR CREW の地図（大阪市中央区東心斎橋2丁目4-21 玉屋町GALAXYII 5F）";
+      f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+      f.addEventListener("load", () => m.classList.add("ok"), { once: true });
+      m.querySelector("p").textContent = "地図を読み込み中…";
+      m.appendChild(f);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px 0px" });
+      io.observe(m);
+    } else load();
   }
 
   /* 文字分割 */
@@ -34,9 +45,16 @@
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) {
         const fr = d.createDocumentFragment();
-        [...n.textContent].forEach(c => {
-          if (!c.trim()) { fr.append(c); return; }
-          const s = d.createElement("span"); s.className = "ch"; s.textContent = c; s.style.setProperty("--i", i++); fr.append(s);
+        // 英単語は .w でまとめ、単語の途中で改行されないようにする（和文は1文字ずつ改行可のまま）
+        n.textContent.split(/([A-Za-z0-9'’.,!?&-]+)/).forEach((part, k) => {
+          if (!part) return;
+          const box = k % 2 ? d.createElement("span") : fr;
+          if (k % 2) box.className = "w";
+          [...part].forEach(c => {
+            if (!c.trim()) { box.append(c); return; }
+            const s = d.createElement("span"); s.className = "ch"; s.textContent = c; s.style.setProperty("--i", i++); box.append(s);
+          });
+          if (k % 2) fr.append(box);
         });
         n.replaceWith(fr);
       } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
