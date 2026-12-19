@@ -84,6 +84,27 @@
   mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
   nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
 
+  /* FAQ：アコーディオン（高さをなめらかに開閉） */
+  const EASE = "cubic-bezier(.19,1,.22,1)";
+  d.querySelectorAll(".faq details").forEach(dt => {
+    const sm = dt.querySelector("summary"), an = dt.querySelector(".ans");
+    let anim = null;
+    dt.classList.toggle("is-open", dt.open);
+    sm.addEventListener("click", e => {
+      e.preventDefault();
+      const opening = !dt.classList.contains("is-open");
+      dt.classList.toggle("is-open", opening);
+      if (RM) { dt.open = opening; return; }
+      const from = dt.open ? an.offsetHeight : 0;
+      if (anim) anim.cancel();
+      dt.open = true;
+      const to = opening ? an.scrollHeight : 0;
+      an.style.overflow = "hidden";
+      anim = an.animate({ height: [from + "px", to + "px"], opacity: [opening ? 0 : 1, opening ? 1 : 0] }, { duration: opening ? 650 : 450, easing: EASE });
+      anim.onfinish = () => { anim = null; an.style.overflow = ""; if (!opening) dt.open = false; };
+    });
+  });
+
   /* ギャラリー */
   const gal = d.getElementById("gallery"), gt = d.getElementById("gt");
   const isDesk = () => innerWidth > 900;
