@@ -266,8 +266,13 @@ dl.tb dd{margin:0}
 .flow li{background:#cfd0cd;padding:26px 18px}
 .flow li b{display:block;font:400 34px/1 var(--en);font-style:italic;margin-bottom:12px}
 .flow li span{font-size:14.5px;line-height:1.7;display:block}
-.r-cta{margin-top:clamp(64px,9vw,120px);display:grid;justify-items:center;text-align:center;gap:18px}
-.r-cta p{margin:0;font-size:14px;color:#2b2c2f}
+.req-body{min-width:0}
+.req-cta{margin-top:clamp(44px,5vw,64px);padding-left:clamp(18px,2vw,28px);border-left:1px solid #7a5f2c}
+.req-lead{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.6;letter-spacing:.08em;font-weight:700}
+.req-note{margin:12px 0 0;font-size:14.5px;line-height:2;color:#2b2c2f}
+.req-cta .btn.apply{margin-top:clamp(28px,3vw,36px);width:100%;max-width:520px;white-space:nowrap}
+.req-lead .ib{display:inline-block}
+@media (max-width:360px){.req-cta .ar{display:none}}
 .btn.apply{min-height:76px;padding:0 clamp(32px,6vw,64px);font-size:16px;background:#0e0e10;color:#ecebe8;border-color:#0e0e10}
 .btn.apply::before{background:var(--gold)}
 .btn.apply:hover{color:#0e0e10}
@@ -386,6 +391,11 @@ details.is-open summary i::before,details.is-open summary i::after{background:va
   .h-in{padding-bottom:140px}
   .contact .btn{padding:0 20px;width:100%;font-size:14px}
   .btn.apply{width:100%;padding:0 20px}
+  .req-cta br.pc{display:none}
+  .req-cta{padding-left:0;border-left:0;padding-top:28px;position:relative}
+  .req-cta::before{content:"";position:absolute;left:0;top:0;width:40px;height:1px;background:#7a5f2c}
+  .req-lead{font-size:clamp(16px,4.6vw,19px);letter-spacing:.05em}
+  .req-cta .btn.apply{font-size:clamp(13px,3.9vw,15px);letter-spacing:.06em;gap:10px;padding:0 16px}
   .bleed .ph img{height:115%}
 }
 @media (prefers-reduced-motion:reduce){
