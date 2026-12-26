@@ -355,7 +355,7 @@ details.is-open summary i::before,details.is-open summary i::after{background:va
   .g-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:max(6vw,20px);scrollbar-width:none}
   .g-track::-webkit-scrollbar{display:none}
   .g-track .ph{height:auto;aspect-ratio:3/4;width:88vw;margin:0!important;scroll-snap-align:center}
-  .g-intro{width:100%;padding:0 max(6vw,20px) 32px}
+  .g-intro{width:100%;padding:0 max(6vw,20px) 32px;scroll-snap-align:start}
   .g-pin{display:flex;flex-direction:column}
   .galnav{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-inline:max(6vw,20px)}
   .galnav button{width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--ink);font:300 22px/1 var(--en);cursor:pointer}
@@ -391,6 +391,7 @@ details.is-open summary i::before,details.is-open summary i::after{background:va
   .h-in{padding-bottom:140px}
   .contact .btn{padding:0 20px;width:100%;font-size:14px}
   .btn.apply{width:100%;padding:0 20px}
+  .ft nav{padding-inline:max(6vw,20px)}
   .req-cta br.pc{display:none}
   .req-cta{padding-left:0;border-left:0;padding-top:28px;position:relative}
   .req-cta::before{content:"";position:absolute;left:0;top:0;width:40px;height:1px;background:#7a5f2c}
