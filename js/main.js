@@ -1,7 +1,7 @@
 {
   /* ===== 設定（後から差し替え） ===== */
   const CONFIG = {
-    lineUrl: "",        // 公式LINEのURL 例: "https://lin.ee/xxxxxxx"
+    lineUrl: "https://lin.ee/zTn7iLL", // 公式LINEのURL（スマホはLINEアプリ、PCは友だち追加画面が開く）
     mapQuery: "大阪府大阪市中央区東心斎橋2丁目4-21", // 地図・経路の目的地（BAR CREW：玉屋町GALAXYII 5F）
     showMap: !/claude\.ai|claudeusercontent/.test(location.href) // プレビュー外では地図を埋め込む
   };
@@ -13,7 +13,11 @@
 
   /* LINE */
   if (CONFIG.lineUrl) {
-    d.querySelectorAll(".js-line").forEach(a => { a.href = CONFIG.lineUrl; a.target = "_blank"; a.rel = "noopener"; });
+    // スマホは同じタブで開く（LINEアプリへ切り替わり、空のタブが残らない）。PCは別タブで友だち追加画面を開く。
+    d.querySelectorAll(".js-line").forEach(a => {
+      a.href = CONFIG.lineUrl; a.rel = "noopener";
+      if (FINE) a.target = "_blank"; else a.removeAttribute("target");
+    });
     const n = d.getElementById("lnote"); if (n) n.remove();
   }
 

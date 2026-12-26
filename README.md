@@ -93,18 +93,13 @@ bar-crew/
 
 ## 後から設定する項目
 
-### 公式LINE の URL
+### 公式LINE の URL（設定済み）
 
-`js/main.js` の先頭にある `CONFIG.lineUrl` に URL を入れると、ページ内のすべての LINE ボタンに反映されます。
+公式LINE は `https://lin.ee/zTn7iLL` です。ページ内のすべての LINE ボタン（`.js-line`）に設定しています。
 
-```js
-const CONFIG = {
-  lineUrl: "https://lin.ee/xxxxxxx",
-  ...
-};
-```
-
-URL を設定すると「公式LINEは準備中です」の注記は自動で消えます。
+- `index.html` の各ボタンの `href` に直接書いてあるので、JavaScript が動かなくてもリンクします。
+- `js/main.js` の `CONFIG.lineUrl` も同じ URL です。URL を変えるときは、この2か所（`index.html` は5か所）を揃えて変えてください。
+- スマホでは同じタブで開き、LINE アプリに切り替わります。PC では別タブで友だち追加画面が開きます。
 
 ### 公開前に設定するもの（`index.html`）
 
