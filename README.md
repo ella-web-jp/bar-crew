@@ -110,17 +110,13 @@ bar-crew/
 - 公開URL `https://bar-crew.netlify.app/` を `canonical`・`og:url`・構造化データに設定しています。独自ドメインに移すときは、`index.html` の `bar-crew.netlify.app` をすべて置き換えてください。
 - SNS シェア用画像は `images/og.jpg`、アイコンは `favicon.ico`・`images/apple-touch-icon.png`・`images/icon-512.png` です。
 
-### 未確定の情報（ページ上に「要確認」タグ付きで表示中）
+### 未確定の情報
 
-| 場所 | 項目 |
-| --- | --- |
-| RECRUIT / 働く魅力 | ポイント1・3の文章 |
-| ABOUT・RECRUIT | 紹介文（仮の文章） |
-| ACCESS | 定休日 |
+公開ページには「要確認」「文章は仮」などの注釈を表示していません。
 
-募集要項は「給与・待遇：詳細はお問い合わせください。」として公式LINEへ案内する形にしています。
-
-情報が確定したら、該当箇所の文章を差し替えて `<span class="tbd">…</span>` を削除してください。
+- ACCESS の定休日：未確定のため、項目ごと非表示にしています。確定したら `index.html` の ACCESS の表（`dl.tb`）に `<div><dt>定休日</dt><dd>…</dd></div>` を追加してください。
+- 募集要項は「給与・待遇：詳細はお問い合わせください。」として公式LINEへ案内する形にしています。
+- 未確定の箇所を仮で載せるときは `<span class="tbd">要確認</span>` が使えますが、公開ページには残さないでください。
 
 ---
 
