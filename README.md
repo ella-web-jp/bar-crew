@@ -63,6 +63,7 @@ python3 -m http.server 5173
 ```
 bar-crew/
 ├── index.html          # ページ本体（SEO・構造化データを含む）
+├── favicon.ico         # ブラウザのタブのアイコン（ロゴを黒い正方形に配置）
 ├── css/
 │   └── style.css       # すべてのスタイル
 ├── js/
@@ -81,7 +82,10 @@ bar-crew/
 │   ├── d-chandelier.webp  # 以下 GALLERY 用のディテール写真
 │   ├── d-sconce.webp
 │   ├── d-dartsboard.webp
-│   └── d-hookah.webp
+│   ├── d-hookah.webp
+│   ├── og.jpg          # SNS シェア用画像（1200×630、ロゴ＋店内）
+│   ├── apple-touch-icon.png # iPhone のホーム画面アイコン（180×180）
+│   └── icon-512.png    # 高解像度アイコン（512×512）
 ├── CLAUDE.md           # Claude Code 向けの作業メモ
 ├── package.json        # ローカル起動用スクリプト
 ├── .editorconfig
@@ -101,10 +105,10 @@ bar-crew/
 - `js/main.js` の `CONFIG.lineUrl` も同じ URL です。URL を変えるときは、この2か所（`index.html` は5か所）を揃えて変えてください。
 - スマホでは同じタブで開き、LINE アプリに切り替わります。PC では別タブで友だち追加画面が開きます。
 
-### 公開前に設定するもの（`index.html`）
+### 公開URL・シェア設定（設定済み）
 
-- `<link rel="canonical" href="">`：公開URL
-- `<meta property="og:image" content="">`：SNS シェア用画像
+- 公開URL `https://bar-crew.netlify.app/` を `canonical`・`og:url`・構造化データに設定しています。独自ドメインに移すときは、`index.html` の `bar-crew.netlify.app` をすべて置き換えてください。
+- SNS シェア用画像は `images/og.jpg`、アイコンは `favicon.ico`・`images/apple-touch-icon.png`・`images/icon-512.png` です。
 
 ### 未確定の情報（ページ上に「要確認」タグ付きで表示中）
 
